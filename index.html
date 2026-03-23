@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Couple Planner Wireframe</title>
+    <style>
+      :root {
+        --bg: #f7f1e8;
+        --paper: #fffaf3;
+        --card: #fffdf9;
+        --ink: #2f241f;
+        --muted: #7e685d;
+        --line: #dbc7b7;
+        --rose: #d98574;
+        --sage: #98a68d;
+        --gold: #e8c57a;
+        --shadow: 0 18px 40px rgba(80, 47, 31, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(217, 133, 116, 0.18), transparent 24%),
+          linear-gradient(180deg, #fdf8f1 0%, var(--bg) 100%);
+        color: var(--ink);
+      }
+
+      .page {
+        padding: 32px;
+      }
+
+      .hero {
+        max-width: 1200px;
+        margin: 0 auto 28px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 250, 243, 0.8);
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+
+      h1 {
+        margin: 14px 0 10px;
+        font-size: 42px;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        max-width: 760px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 28px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .frame {
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(219, 199, 183, 0.8);
+        border-radius: 36px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .frame-label {
+        margin: 2px 6px 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .phone {
+        height: 760px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .status {
+        padding: 16px 18px 8px;
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .screen {
+        padding: 0 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: 1;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .icon-btn,
+      .chip,
+      .small-chip {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 999px;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+
+      .intro-card,
+      .todo-card,
+      .memo-card,
+      .gallery-card,
+      .calendar-card,
+      .section-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 16px;
+      }
+
+      .intro-card {
+        background: linear-gradient(135deg, rgba(217, 133, 116, 0.14), rgba(232, 197, 122, 0.12));
+      }
+
+      .subtle {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .big-number {
+        font-size: 34px;
+        font-weight: 700;
+        margin: 10px 0 2px;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .row > * {
+        flex: 1;
+      }
+
+      .mini-stat {
+        padding: 14px;
+        border-radius: 20px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      .mini-stat strong {
+        display: block;
+        font-size: 22px;
+        margin-top: 6px;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip,
+      .small-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 12px;
+        color: var(--ink);
+      }
+
+      .small-chip {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      .chip.active {
+        background: var(--ink);
+        color: #fff;
+        border-color: var(--ink);
+      }
+
+      .todo-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .todo-head,
+      .todo-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .todo-title {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .priority-high {
+        background: rgba(217, 133, 116, 0.16);
+      }
+
+      .priority-mid {
+        background: rgba(232, 197, 122, 0.2);
+      }
+
+      .priority-low {
+        background: rgba(152, 166, 141, 0.18);
+      }
+
+      .check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line);
+      }
+
+      .section-title {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .memo-box {
+        min-height: 104px;
+        border: 1px dashed var(--line);
+        border-radius: 18px;
+        padding: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .gallery-grid div,
+      .gallery-wide,
+      .gallery-thumb {
+        background: linear-gradient(135deg, rgba(217, 133, 116, 0.18), rgba(152, 166, 141, 0.14));
+        border-radius: 16px;
+        border: 1px solid var(--line);
+      }
+
+      .gallery-grid div {
+        aspect-ratio: 1 / 1;
+      }
+
+      .gallery-wide {
+        height: 148px;
+      }
+
+      .gallery-thumb {
+        height: 98px;
+      }
+
+      .nav {
+        margin-top: auto;
+        padding: 14px 18px 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        background: rgba(255, 250, 243, 0.94);
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .nav-dot {
+        width: 26px;
+        height: 26px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .nav-item.active .nav-dot {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 10px;
+      }
+
+      .calendar-lines {
+        display: grid;
+        gap: 9px;
+      }
+
+      .calendar-line {
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(217, 133, 116, 0.38), rgba(217, 133, 116, 0.07));
+      }
+
+      .calendar-line:nth-child(2) {
+        width: 78%;
+      }
+
+      .calendar-line:nth-child(3) {
+        width: 64%;
+      }
+
+      .photo-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .caption {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <span class="eyebrow">Couple app wireframe · todo + gallery</span>
+        <h1>둘의 일정과 추억이 같이 쌓이는 커플 플래너</h1>
+        <p>
+          사진 코멘트는 제외하고, `공유 todo`, `Google Calendar 연동`, `todo에 연결된 통합 갤러리`
+          흐름이 한눈에 보이도록 피그마 스타일의 모바일 시안으로 구성했습니다.
+        </p>
+      </section>
+
+      <section class="board">
+        <article class="frame">
+          <div class="frame-label">01. Home</div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>LTE 86%</span></div>
+            <div class="screen">
+              <div class="topbar">
+                <div>
+                  <div class="subtle">우리의 오늘</div>
+                  <div class="title">민수 · 지연</div>
+                </div>
+                <div class="icon-btn">+</div>
+              </div>
+
+              <div class="intro-card">
+                <div class="subtle">다가오는 일정</div>
+                <div class="big-number">3개</div>
+                <div class="subtle">이번 주에 같이 완료할 todo와 데이트 일정</div>
+              </div>
+
+              <div class="row">
+                <div class="mini-stat">
+                  <div class="subtle">진행 중</div>
+                  <strong>12</strong>
+                </div>
+                <div class="mini-stat">
+                  <div class="subtle">완료 기록</div>
+                  <strong>48</strong>
+                </div>
+              </div>
+
+              <div class="section-card">
+                <div class="section-title">오늘 가장 중요한 일</div>
+                <div class="todo-card" style="margin-top: 12px">
+                  <div class="todo-head">
+                    <div class="todo-title">주말 여행 숙소 예약하기</div>
+                    <div class="small-chip priority-high">높음</div>
+                  </div>
+                  <div class="todo-meta">
+                    <span class="subtle">오늘 오후 8:00</span>
+                    <span class="small-chip">Google Calendar 연결</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-card">
+                <div class="section-title">최근 사진</div>
+                <div class="gallery-grid" style="margin-top: 12px">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <div class="nav-item active"><div class="nav-dot"></div><span>Home</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Todo</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Gallery</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Profile</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="frame">
+          <div class="frame-label">02. Todo List</div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>LTE 86%</span></div>
+            <div class="screen">
+              <div class="topbar">
+                <div class="title">Todo</div>
+                <div class="icon-btn">+</div>
+              </div>
+
+              <div class="chips">
+                <span class="chip active">함께</span>
+                <span class="chip">버킷리스트</span>
+                <span class="chip">집안일</span>
+                <span class="chip">기념일</span>
+              </div>
+
+              <div class="todo-card">
+                <div class="todo-head">
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <div class="check"></div>
+                    <div class="todo-title">가전 예산 정리하기</div>
+                  </div>
+                  <div class="small-chip priority-mid">보통</div>
+                </div>
+                <div class="todo-meta">
+                  <span class="subtle">3월 24일 오후 7:30</span>
+                  <span class="small-chip">예산 80만원</span>
+                </div>
+                <div class="chips">
+                  <span class="small-chip">재정</span>
+                  <span class="small-chip">같이</span>
+                  <span class="small-chip">캘린더 등록</span>
+                </div>
+              </div>
+
+              <div class="todo-card">
+                <div class="todo-head">
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <div class="check"></div>
+                    <div class="todo-title">결혼기념일 레스토랑 예약</div>
+                  </div>
+                  <div class="small-chip priority-high">높음</div>
+                </div>
+                <div class="todo-meta">
+                  <span class="subtle">3월 26일 오후 6:00</span>
+                  <span class="small-chip">사진 6장 연결</span>
+                </div>
+                <div class="chips">
+                  <span class="small-chip">기념일</span>
+                  <span class="small-chip">데이트</span>
+                </div>
+              </div>
+
+              <div class="todo-card">
+                <div class="todo-head">
+                  <div style="display: flex; gap: 10px; align-items: center">
+                    <div class="check"></div>
+                    <div class="todo-title">제주 버킷리스트 정리</div>
+                  </div>
+                  <div class="small-chip priority-low">낮음</div>
+                </div>
+                <div class="todo-meta">
+                  <span class="subtle">일정 미정</span>
+                  <span class="small-chip">메모 있음</span>
+                </div>
+                <div class="chips">
+                  <span class="small-chip">여행</span>
+                  <span class="small-chip">버킷리스트</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <div class="nav-item"><div class="nav-dot"></div><span>Home</span></div>
+              <div class="nav-item active"><div class="nav-dot"></div><span>Todo</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Gallery</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Profile</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="frame">
+          <div class="frame-label">03. Todo Detail</div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>LTE 86%</span></div>
+            <div class="screen">
+              <div class="topbar">
+                <div class="icon-btn">&#8249;</div>
+                <div class="icon-btn">...</div>
+              </div>
+
+              <div>
+                <div class="title">주말 여행 숙소 예약하기</div>
+                <div class="chips" style="margin-top: 10px">
+                  <span class="small-chip priority-high">높음</span>
+                  <span class="small-chip">여행</span>
+                  <span class="small-chip">같이</span>
+                </div>
+              </div>
+
+              <div class="split">
+                <div class="calendar-card">
+                  <div class="section-title">일정</div>
+                  <div style="font-size: 20px; font-weight: 700; margin-top: 10px">3월 29일</div>
+                  <div class="subtle">오후 8:00</div>
+                  <div class="small-chip" style="margin-top: 12px; width: fit-content">Google Calendar 동기화 완료</div>
+                </div>
+                <div class="calendar-card">
+                  <div class="section-title">예산</div>
+                  <div style="font-size: 20px; font-weight: 700; margin-top: 10px">25만원</div>
+                  <div class="subtle">숙소 + 교통 예상비</div>
+                </div>
+              </div>
+
+              <div class="memo-card">
+                <div class="section-title">메모</div>
+                <div class="memo-box" style="margin-top: 12px">
+                  바다 보이는 숙소 우선. 공항에서 30분 이내면 좋고, 체크인 늦어도 가능한지 확인하기.
+                  후보 링크 2개 첨부 가능.
+                </div>
+              </div>
+
+              <div class="gallery-card">
+                <div class="todo-head">
+                  <div class="section-title">연결된 갤러리</div>
+                  <div class="small-chip">사진 4장</div>
+                </div>
+                <div class="gallery-grid" style="margin-top: 12px">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <div class="nav-item"><div class="nav-dot"></div><span>Home</span></div>
+              <div class="nav-item active"><div class="nav-dot"></div><span>Todo</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Gallery</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Profile</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="frame">
+          <div class="frame-label">04. Gallery</div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>LTE 86%</span></div>
+            <div class="screen">
+              <div class="topbar">
+                <div class="title">Gallery</div>
+                <div class="icon-btn">+</div>
+              </div>
+
+              <div class="chips">
+                <span class="chip active">전체</span>
+                <span class="chip">여행</span>
+                <span class="chip">데이트</span>
+                <span class="chip">기념일</span>
+              </div>
+
+              <div class="gallery-card">
+                <div class="todo-head">
+                  <div>
+                    <div class="section-title">3월의 기록</div>
+                    <div class="caption">todo와 연결된 사진이 한곳에 모여요</div>
+                  </div>
+                  <div class="small-chip">28장</div>
+                </div>
+                <div class="gallery-wide" style="margin-top: 12px"></div>
+              </div>
+
+              <div class="photo-list">
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+                <div class="gallery-thumb"></div>
+              </div>
+
+              <div class="section-card">
+                <div class="todo-head">
+                  <div>
+                    <div class="section-title">연결된 todo</div>
+                    <div class="caption">결혼기념일 레스토랑 예약</div>
+                  </div>
+                  <div class="small-chip">상세 보기</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <div class="nav-item"><div class="nav-dot"></div><span>Home</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Todo</span></div>
+              <div class="nav-item active"><div class="nav-dot"></div><span>Gallery</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Profile</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="frame">
+          <div class="frame-label">05. Add Todo</div>
+          <div class="phone">
+            <div class="status"><span>9:41</span><span>LTE 86%</span></div>
+            <div class="screen">
+              <div class="topbar">
+                <div class="icon-btn">&#8249;</div>
+                <div class="title">새 Todo</div>
+                <div class="small-chip">저장</div>
+              </div>
+
+              <div class="section-card">
+                <div class="section-title">제목</div>
+                <div class="memo-box" style="min-height: 52px; margin-top: 12px">제주도 숙소 후보 정리하기</div>
+              </div>
+
+              <div class="row">
+                <div class="section-card">
+                  <div class="section-title">우선순위</div>
+                  <div class="chips" style="margin-top: 12px">
+                    <span class="small-chip priority-high">높음</span>
+                    <span class="small-chip">보통</span>
+                    <span class="small-chip">낮음</span>
+                  </div>
+                </div>
+                <div class="section-card">
+                  <div class="section-title">담당</div>
+                  <div class="chips" style="margin-top: 12px">
+                    <span class="small-chip">나</span>
+                    <span class="small-chip">상대</span>
+                    <span class="small-chip priority-low">같이</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-card">
+                <div class="section-title">날짜 및 시간</div>
+                <div class="calendar-lines" style="margin-top: 12px">
+                  <div class="calendar-line"></div>
+                  <div class="calendar-line"></div>
+                  <div class="calendar-line"></div>
+                </div>
+                <div class="small-chip" style="margin-top: 14px; width: fit-content">Google Calendar에 함께 등록</div>
+              </div>
+
+              <div class="section-card">
+                <div class="section-title">메모 / 예산 / 링크</div>
+                <div class="memo-box" style="margin-top: 12px"></div>
+              </div>
+            </div>
+
+            <div class="nav">
+              <div class="nav-item"><div class="nav-dot"></div><span>Home</span></div>
+              <div class="nav-item active"><div class="nav-dot"></div><span>Todo</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Gallery</span></div>
+              <div class="nav-item"><div class="nav-dot"></div><span>Profile</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
